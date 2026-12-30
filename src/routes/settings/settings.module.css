@@ -47,3 +47,13 @@
 .rcon-password-input {
   flex-grow: 1;
 }
+
+.rcon-config-row {
+  width: 100%;
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+}
+
+.rcon-config-input {
+  flex-grow: 1;
+}

@@ -9,7 +9,7 @@ import {
 import { useInterval } from "@mantine/hooks";
 
 import { sendRconCommand } from "./api";
-import useStore from "./hooks/useStore";
+import useRconSource from "./hooks/useRconSource";
 
 export type RconState =
   | { status: "connected" }
@@ -20,11 +20,11 @@ export const RconContext = createContext<RconState>({ status: "unknown" });
 
 export const RconProvider = ({ children }: { children: ReactNode }) => {
   const [rconState, setRconState] = useState<RconState>({ status: "unknown" });
-  const [rconPassword, _setRconPassword] = useStore("rconPassword");
+  const rconSource = useRconSource();
 
   const updateRconState = useCallback(async () => {
     try {
-      const response = await sendRconCommand("echo ping", rconPassword);
+      const response = await sendRconCommand("echo ping", rconSource);
 
       if (response === "ping \n") {
         setRconState({ status: "connected" });
@@ -37,7 +37,7 @@ export const RconProvider = ({ children }: { children: ReactNode }) => {
     } catch (error) {
       setRconState({ status: "connection error", reason: error as string });
     }
-  }, [rconPassword]);
+  }, [rconSource]);
 
   useInterval(updateRconState, 5000, { autoInvoke: true });
 

@@ -22,6 +22,7 @@ import {
 
 import { sendRconCommand } from "@/api";
 import type { Demo } from "@/demo";
+import useRconSource from "@/hooks/useRconSource";
 import useStore from "@/hooks/useStore";
 import type { RconState } from "@/RconContext";
 
@@ -44,16 +45,15 @@ function CallbackStateIndicator({ state }: { state: CallbackState }) {
 
 export default function PlayDemoButton({
   demo,
-  rconPassword,
   rconState,
 }: {
   demo: Demo;
-  rconPassword: string;
   rconState: RconState;
 }) {
   const [preferredOptionKey, setPreferredOptionKey] = useStore(
     "preferredPlayOption"
   );
+  const rconSource = useRconSource();
 
   const [callbackState, setCallbackState] = useState<CallbackState>("none");
 
@@ -74,7 +74,7 @@ export default function PlayDemoButton({
       icon: <IconPlayerPlay />,
       disabled: !isRconConnected,
       onClick() {
-        return sendRconCommand(`playdemo "${demo.path}"`, rconPassword);
+        return sendRconCommand(`playdemo "${demo.path}"`, rconSource);
       },
       tooltip: isRconConnected ? undefined : (
         <span

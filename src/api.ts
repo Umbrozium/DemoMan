@@ -80,8 +80,31 @@ export async function getTf2Dir() {
   return invoke<string>("get_tf2_dir");
 }
 
-export async function sendRconCommand(command: string, password: string) {
-  return invoke<string>("send_rcon_command", { command, password });
+/**
+ * Where the RCON password (and port) comes from: either the values set
+ * manually in Settings, or a TF2 config file that DemoMan re-reads for
+ * every connection, taking `hostport` and `rcon_password` from it.
+ */
+export type RconSource =
+  | { type: "manual"; password: string; port: number }
+  | { type: "configFile"; path: string };
+
+export type RconConfigValues = {
+  hostport: number;
+  rconPassword: string;
+};
+
+export async function sendRconCommand(command: string, source: RconSource) {
+  return invoke<string>("send_rcon_command", { command, source });
+}
+
+/**
+ * Reads a TF2 config file and returns the `hostport` and `rcon_password`
+ * values found in it. Throws a string describing the problem if the file
+ * cannot be read or does not contain both values.
+ */
+export async function readRconConfig(path: string) {
+  return invoke<RconConfigValues>("read_rcon_config", { path });
 }
 
 export async function getFileArgument() {

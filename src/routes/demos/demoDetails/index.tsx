@@ -46,7 +46,6 @@ import { getDemo, getDemoDetails, setDemoTags } from "@/api";
 import { Fill, HeaderButton, LoaderFallback, MapThumbnail } from "@/components";
 import type { Demo, GameSummary } from "@/demo";
 import useLocationState from "@/hooks/useLocationState";
-import useStore from "@/hooks/useStore";
 import { openDeleteDemoModal } from "@/modals/DeleteDemoModal";
 import { openRenameDemoModal } from "@/modals/RenameDemoModal";
 import { RconContext } from "@/RconContext";
@@ -106,8 +105,6 @@ export default function DemoDetailsView() {
   const navigate = useNavigate();
 
   const [currentTab, setCurrentTab] = useLocationState("tab", "players");
-
-  const [rconPassword, _] = useStore("rconPassword");
 
   const rconState = useContext(RconContext);
 
@@ -213,11 +210,7 @@ export default function DemoDetailsView() {
                         {formatDuration(demo.playbackTime)}
                       </List.Item>
                     </List>
-                    <PlayDemoButton
-                      demo={demo}
-                      rconPassword={rconPassword}
-                      rconState={rconState}
-                    />
+                    <PlayDemoButton demo={demo} rconState={rconState} />
                   </Stack>
                 </Group>
                 <div style={{ flexGrow: 1, minHeight: 0 }}>

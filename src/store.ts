@@ -1,9 +1,15 @@
 export type Path = string;
 export type Label = string;
+export type RconSourceMode = "manual" | "configFile";
+
+export const DEFAULT_RCON_PORT = 27969;
 
 export type StoreSchema = {
   demoDirs: Record<Path, Label>;
   rconPassword: string;
+  rconPort: number;
+  rconSourceMode: RconSourceMode;
+  rconConfigPath: string;
   enableLocationOverlay: boolean;
   skipTrash: boolean;
   preferredPlayOption: "rcon" | "copyCommand";
@@ -14,6 +20,9 @@ const storeDefaults: {
 } = {
   demoDirs: {},
   rconPassword: () => btoa(Math.random().toString()).substring(10, 20),
+  rconPort: DEFAULT_RCON_PORT,
+  rconSourceMode: "manual",
+  rconConfigPath: "",
   enableLocationOverlay: false,
   skipTrash: false,
   preferredPlayOption: "rcon",
@@ -43,12 +52,20 @@ function deserialize(storeValue: string | null) {
 const isObject = (value: unknown) => typeof value === "object";
 const isString = (value: unknown) => typeof value === "string";
 const isBool = (value: unknown) => typeof value === "boolean";
+const isPort = (value: unknown) =>
+  typeof value === "number" &&
+  Number.isInteger(value) &&
+  value >= 1 &&
+  value <= 65535;
 
 const storeValidators: {
   [k in keyof StoreSchema]: (value: StoreSchema[k]) => boolean;
 } = {
   demoDirs: isObject,
   rconPassword: isString,
+  rconPort: isPort,
+  rconSourceMode: (value) => value === "manual" || value === "configFile",
+  rconConfigPath: isString,
   enableLocationOverlay: isBool,
   skipTrash: isBool,
   preferredPlayOption: (value) => value === "rcon" || value === "copyCommand",

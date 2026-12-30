@@ -108,6 +108,7 @@ fn main() {
             commands::demos::set_demo_events,
             commands::demos::set_demo_tags,
             commands::files::get_tf2_dir,
+            commands::rcon::read_rcon_config,
             commands::rcon::send_rcon_command,
         ])
         .run(tauri::generate_context!())

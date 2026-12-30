@@ -33,7 +33,7 @@ import {
 import { sendRconCommand } from "@/api";
 import { IconKillstreak } from "@/components/icons";
 import type { Demo } from "@/demo";
-import useStore from "@/hooks/useStore";
+import useRconSource from "@/hooks/useRconSource";
 import { openDeleteDemoModal } from "@/modals/DeleteDemoModal";
 import { openRenameDemoModal } from "@/modals/RenameDemoModal";
 import { formatDuration } from "@/util";
@@ -82,7 +82,7 @@ export default function DemoListRow({
 }: DemoListRowProps) {
   const navigate = useNavigate();
 
-  const [rconPassword, _] = useStore("rconPassword");
+  const rconSource = useRconSource();
 
   const birthtime = new Date(demo.birthtime * 1000);
 
@@ -215,9 +215,7 @@ export default function DemoListRow({
         <HoverMenuItem
           Icon={IconPlayerPlayFilled}
           label="Play"
-          onClick={() =>
-            sendRconCommand(`playdemo "${demo.path}"`, rconPassword)
-          }
+          onClick={() => sendRconCommand(`playdemo "${demo.path}"`, rconSource)}
         />
         <HoverMenuItem
           Icon={IconFolder}

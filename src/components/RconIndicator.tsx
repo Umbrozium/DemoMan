@@ -13,15 +13,18 @@ import {
 } from "@mantine/core";
 import { IconHelp, IconPlug, IconTool } from "@tabler/icons-react";
 
+import useStore from "@/hooks/useStore";
 import { RconContext, type RconState } from "@/RconContext";
 import { HeaderButton } from ".";
 
-function helpText(rconState: RconState) {
+function helpText(rconState: RconState, isConfigFileMode: boolean) {
   switch (rconState.status) {
     case "connected":
       return "Successfully connected to TF2.";
     case "connection error":
-      return "Make sure TF2 is running and has the correct launch options set.";
+      return isConfigFileMode
+        ? "Make sure TF2 is running and has executed the selected config file."
+        : "Make sure TF2 is running and has the correct launch options set.";
     case "unknown":
       return "RCON connection not yet tested";
   }
@@ -40,6 +43,7 @@ function indicatorColor(rconState: RconState): IndicatorProps["color"] {
 
 export default function RconStateIndicator() {
   const rconState = useContext(RconContext);
+  const [rconSourceMode] = useStore("rconSourceMode");
   const color = indicatorColor(rconState);
 
   return (
@@ -80,7 +84,9 @@ export default function RconStateIndicator() {
           {rconState.status === "connection error" && (
             <Text>Reason: {rconState.reason}</Text>
           )}
-          <Text c="dimmed">{helpText(rconState)}</Text>
+          <Text c="dimmed">
+            {helpText(rconState, rconSourceMode === "configFile")}
+          </Text>
           {rconState.status === "connection error" && (
             <div>
               <Button

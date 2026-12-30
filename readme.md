@@ -30,6 +30,7 @@ Head over to the [latest release](https://github.com/DemomanApp/DemoMan/releases
 - Display scoreboard, with per-round stats for each player
 - Play demo in TF2 with one click
 - Organize your demos with tags
+- Connect to TF2 over RCON using a password/port you set yourself, or automatically read them from a TF2 config file (`hostport` / `rcon_password`)
 
 # 📸 Screenshots
 

@@ -11,7 +11,7 @@ import {
 
 import { HeaderPortal } from "@/AppShell";
 import { sendRconCommand } from "@/api";
-import useStore from "@/hooks/useStore";
+import useRconSource from "@/hooks/useRconSource";
 
 import classes from "./RconConsole.module.css";
 
@@ -51,7 +51,7 @@ function HistoryRow({ historyEntry }: { historyEntry: HistoryEntry }) {
 }
 
 export default function RconConsole() {
-  const [password, _] = useStore("rconPassword");
+  const rconSource = useRconSource();
   const [promptInput, setPromptInput] = useState("");
   const [history, historyHandles] = useListState<HistoryEntry>([]);
 
@@ -70,7 +70,7 @@ export default function RconConsole() {
 
       historyHandles.append({ kind: "request", value: command });
 
-      sendRconCommand(command, password)
+      sendRconCommand(command, rconSource)
         .then((response) => {
           historyHandles.append({ kind: "response", value: response });
         })
@@ -83,7 +83,7 @@ export default function RconConsole() {
           });
         });
     },
-    [historyHandles, password]
+    [historyHandles, rconSource]
   );
 
   return (
